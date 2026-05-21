@@ -1,0 +1,66 @@
+pvcreate  /dev/nvme0n2
+
+vgcreate  vg-nvme0n2 /dev/nvme0n2
+
+lvcreate  -n lv-nvme0n2-01 -L 500M vg-nvme0n2
+lvcreate  -n lv-nvme0n2-02 -L 500M vg-nvme0n2
+lvcreate  -n lv-nvme0n2-03 -L 500M vg-nvme0n2
+lvcreate  -n lv-nvme0n2-04 -L 500M vg-nvme0n2
+
+mkfs.xfs /dev/vg-nvme0n2/lv-nvme0n2-01
+mkfs.xfs /dev/vg-nvme0n2/lv-nvme0n2-02
+mkfs.xfs /dev/vg-nvme0n2/lv-nvme0n2-03
+mkfs.xfs /dev/vg-nvme0n2/lv-nvme0n2-04
+
+mkdir /lv-data-nvme0n2-01
+mkdir /lv-data-nvme0n2-02
+mkdir /lv-data-nvme0n2-03
+mkdir /lv-data-nvme0n2-04
+
+mount /dev/vg-nvme0n2/lv-nvme0n2-01 /lv-data-nvme0n2-01
+mount /dev/vg-nvme0n2/lv-nvme0n2-02 /lv-data-nvme0n2-02
+mount /dev/vg-nvme0n2/lv-nvme0n2-03 /lv-data-nvme0n2-03
+mount /dev/vg-nvme0n2/lv-nvme0n2-04 /lv-data-nvme0n2-04
+
+##################################################################################################
+[fdiskの結果]
+ディスク /dev/nvme0n2: 2 GiB, 2147483648 バイト, 4194304 セクタ
+単位: セクタ (1 * 512 = 512 バイト)
+セクタサイズ (論理 / 物理): 512 バイト / 512 バイト
+I/O サイズ (最小 / 推奨): 512 バイト / 512 バイト
+
+ディスク /dev/mapper/vg--nvme0n2-lv--nvme0n2--01: 500 MiB, 524288000 バイト, 1024000 セクタ
+単位: セクタ (1 * 512 = 512 バイト)
+セクタサイズ (論理 / 物理): 512 バイト / 512 バイト
+I/O サイズ (最小 / 推奨): 512 バイト / 512 バイト
+
+
+ディスク /dev/mapper/vg--nvme0n2-lv--nvme0n2--02: 500 MiB, 524288000 バイト, 1024000 セクタ
+単位: セクタ (1 * 512 = 512 バイト)
+セクタサイズ (論理 / 物理): 512 バイト / 512 バイト
+I/O サイズ (最小 / 推奨): 512 バイト / 512 バイト
+
+
+ディスク /dev/mapper/vg--nvme0n2-lv--nvme0n2--03: 500 MiB, 524288000 バイト, 1024000 セクタ
+単位: セクタ (1 * 512 = 512 バイト)
+セクタサイズ (論理 / 物理): 512 バイト / 512 バイト
+I/O サイズ (最小 / 推奨): 512 バイト / 512 バイト
+
+
+ディスク /dev/mapper/vg--nvme0n2-lv--nvme0n2--04: 500 MiB, 524288000 バイト, 1024000 セクタ
+単位: セクタ (1 * 512 = 512 バイト)
+セクタサイズ (論理 / 物理): 512 バイト / 512 バイト
+I/O サイズ (最小 / 推奨): 512 バイト / 512 バイト
+##################################################################################################
+[dfの結果]
+/dev/mapper/vg--nvme0n2-lv--nvme0n2--01      506528    29388  477140    6% /lv-data-nvme0n2-01
+/dev/mapper/vg--nvme0n2-lv--nvme0n2--02      506528    29388  477140    6% /lv-data-nvme0n2-02
+
+/dev/mapper/vg--nvme0n2-lv--nvme0n2--03      506528    29388  477140    6% /lv-data-nvme0n2-03
+/dev/mapper/vg--nvme0n2-lv--nvme0n2--04      506528    29388  477140    6% /lv-data-nvme0n2-04
+##################################################################################################
+
+/dev/mapper/vg--nvme0n2-lv--nvme0n2--01	/lv-data-nvme0n2-01	xfs	defaults	0	2
+/dev/mapper/vg--nvme0n2-lv--nvme0n2--02	/lv-data-nvme0n2-02	xfs	defaults	0	2
+/dev/mapper/vg--nvme0n2-lv--nvme0n2--03	/lv-data-nvme0n2-03	xfs	defaults	0	2
+/dev/mapper/vg--nvme0n2-lv--nvme0n2--04	/lv-data-nvme0n2-04	xfs	defaults	0	2
